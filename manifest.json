@@ -1,7 +1,7 @@
 {
   "name": "Refresquería Las Delicias — POS",
   "short_name": "Las Delicias",
-  "description": "Sistema Punto de Venta (POS) táctil y 100% sin internet para Refresquería Las Delicias: fritos, jugos, bebidas, cuentas abiertas, inventario y arqueo de caja.",
+  "description": "Sistema Punto de Venta (POS) sincronizado en tiempo real y 100% offline para Refresquería Las Delicias.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

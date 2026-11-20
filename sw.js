@@ -1,4 +1,4 @@
-const CACHE_NAME = 'las-delicias-pos-v2';
+const CACHE_NAME = 'las-delicias-pos-sync-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -33,6 +33,24 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+
+  // Cache Firebase SDK modules from gstatic so app boots offline too
+  if (url.hostname === 'www.gstatic.com' && url.pathname.includes('/firebasejs/')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        }).catch(() => cached);
+      })
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {
