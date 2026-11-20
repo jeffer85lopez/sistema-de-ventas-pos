@@ -1,4 +1,4 @@
-const CACHE_NAME = 'las-delicias-pos-sync-v3';
+const CACHE_NAME = 'las-delicias-pos-sync-v4';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

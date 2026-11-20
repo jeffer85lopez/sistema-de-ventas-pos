@@ -1191,12 +1191,12 @@
     } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAE0Jr-UveExoID0IRuNzB3Ws6k3Sl0PvE",
+      apiKey: "AIzaSyAE0Jr-UveExoID0IRuNzB3Ws5k3Sl0PvE",
       authDomain: "refresqueria-pos.firebaseapp.com",
       projectId: "refresqueria-pos",
       storageBucket: "refresqueria-pos.firebasestorage.app",
       messagingSenderId: "848983779348",
-      appId: "1:848983779348:web:42e719eb86cb4d27e35f01"
+      appId: "1:848983779348:web:42e719eb06cb4d27e35f01"
     };
 
     const STORAGE_KEY = 'las_delicias_pos_ssot_v1';
@@ -2478,10 +2478,21 @@
                 btn.disabled = false;
                 this.showToast('¡Conectado y sincronizando!');
               })
-              .catch(() => {
+              .catch((err) => {
                 btn.textContent = 'Entrar y sincronizar';
                 btn.disabled = false;
-                errEl.textContent = 'Correo o contraseña incorrectos, o sin conexión inicial.';
+                const code = (err && err.code) ? err.code : 'error-desconocido';
+                let msg = 'No se pudo iniciar sesión (' + code + ').';
+                if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                  msg = 'Correo o contraseña incorrectos (' + code + ').';
+                } else if (code === 'auth/network-request-failed') {
+                  msg = 'Sin conexión a internet para iniciar sesión por primera vez.';
+                } else if (code === 'auth/too-many-requests') {
+                  msg = 'Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo.';
+                } else if (code === 'auth/unauthorized-domain') {
+                  msg = 'Dominio no autorizado en Firebase Authentication.';
+                }
+                errEl.textContent = msg;
                 errEl.style.display = 'block';
               });
           }
